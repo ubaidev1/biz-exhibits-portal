@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+{% load static %}
+
+<html>
+<head>
+    <title>Property biz</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'propertybiz/style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'index' %}">Home</a>
+        {% if user.is_authenticated %}
+            <form method="GET" action="{% url 'index' %}">
+                <input type="text" name="search" placeholder="Search...">
+                <button type="submit">Search</button>
+            </form>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Signup</a>
+        {% endif %}
+    </nav>
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

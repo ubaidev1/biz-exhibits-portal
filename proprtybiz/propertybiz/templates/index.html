@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Listing</h2>
+<!-- Add dropdown with checkboxes here -->
+<form method="GET" action="{% url 'index' %}">
+    <label for="filter">Filter:</label>
+    <select name="filter" id="filter" multiple>
+        <option value="option1">Option 1</option>
+        <option value="option2">Option 2</option>
+        <option value="option3">Option 3</option>
+    </select>
+    <button type="submit">Apply</button>
+</form>
+<!-- Display search results or listings here -->
+{% endblock %}
