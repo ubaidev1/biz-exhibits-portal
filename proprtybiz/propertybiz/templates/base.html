@@ -4,24 +4,90 @@
 
 <html>
 <head>
-    <title>Property biz</title>
-    <link rel="stylesheet" type="text/css" href="{% static 'propertybiz/style.css' %}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Product page">
+    <title>Product</title>
+
+     <!-- font icons -->
+    <link rel="stylesheet" href="{% static 'propertybiz/vendors/themify-icons/css/themify-icons.css' %}">
+
+    <!-- owl carousel -->
+    <link rel="stylesheet" href="{% static 'propertybiz/vendors/owl-carousel/css/owl.carousel.css' %}">
+    <link rel="stylesheet" href="{% static 'propertybiz/vendors/owl-carousel/css/owl.theme.default.css' %}">
+
+    <!-- Bootstrap + Ollie main styles -->
+	<link rel="stylesheet" href="{% static 'propertybiz/css/ollie.css' %}">
+
 </head>
 <body>
-    <nav>
-        <a href="{% url 'index' %}">Home</a>
-        {% if user.is_authenticated %}
-            <form method="GET" action="{% url 'index' %}">
-                <input type="text" name="search" placeholder="Search...">
-                <button type="submit">Search</button>
-            </form>
-            <a href="{% url 'logout' %}">Logout</a>
-        {% else %}
-            <a href="{% url 'login' %}">Login</a>
-            <a href="{% url 'signup' %}">Signup</a>
-        {% endif %}
+    <nav id="scrollspy" class="navbar navbar-light bg-light navbar-expand-lg fixed-top" data-spy="affix" data-offset-top="20">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img src="{% static 'propertybiz/imgs/brand.svg' %}" alt="" class="brand-img"></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'index' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li>
+                    <li class="nav-item ml-0 ml-lg-4">
+                        <a class="nav-link" href="{% url 'login' %}">SignIn</a>
+                    </li>
+                    <li class="nav-item ml-0 ml-lg-4">
+                        <a class="nav-link btn btn-outline-primary" href="{% url 'signup' %}">SignUp</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </nav>
+
     {% block content %}
-    {% endblock %}
+
+{% endblock %}
+
+
+    <section id="contact" class="section pb-0">
+        <div class="container">
+            <footer class="footer mt-5 border-top">
+                <div class="row align-items-center justify-content-center">
+                    <div class="col-md-6 text-center text-md-left">
+                        <p class="mb-0">Copyright <script>document.write(new Date().getFullYear())</script> &copy; <a target="_blank">example.com</a></p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-right">
+                        <div class="social-links">
+                            <a href="javascript:void(0)" class="link"><i class="ti-facebook"></i></a>
+                            <a href="javascript:void(0)" class="link"><i class="ti-twitter-alt"></i></a>
+                            <a href="javascript:void(0)" class="link"><i class="ti-google"></i></a>
+                            <a href="javascript:void(0)" class="link"><i class="ti-pinterest-alt"></i></a>
+                            <a href="javascript:void(0)" class="link"><i class="ti-instagram"></i></a>
+                            <a href="javascript:void(0)" class="link"><i class="ti-rss"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </section>
+
+
+    <!-- core  -->
+    <script src="{% static 'propertybiz/vendors/jquery/jquery-3.4.1.js' %}"></script>
+    <script src="{% static 'propertybiz/vendors/bootstrap/bootstrap.bundle.js' %}"></script>
+
+    <!-- bootstrap 3 affix -->
+	<script src="{% static 'propertybiz/vendors/bootstrap/bootstrap.affix.js' %}"></script>
+
+    <!-- Owl carousel  -->
+    <script src="{% static 'propertybiz/vendors/owl-carousel/js/owl.carousel.js' %}"></script>
+
+
+    <!-- Ollie js -->
+    <script src="{% static 'propertybiz/js/Ollie.js' %}"></script>
+
 </body>
 </html>
