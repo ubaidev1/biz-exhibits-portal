@@ -15,23 +15,24 @@
     <div class="card">
     <div class="card-body">
         <h5 class="text-center">LogIn</h5>
-        <form>
+        <form action="{% url 'login' %}" method="POST">
         <div class="form-row">
             <div class="col form-group">
                 <label class="m-0">Email</label>
-                <input type="email" class="form-control">
+                <input type="email" name="email" required placeholder="Email" class="form-control">
             </div>
         </div>
         <div class="form-row">
             <div class="col form-group">
                 <label class="m-0">Password</label>
-                <input type="password" class="form-control">
+                <input type="password" name="password" required placeholder="Password" class="form-control">
             </div>
         </div>
+        {% csrf_token %}
         <a class="xs-font" href="{% url 'signup' %}">Signup?</a>
         <a class="xs-font float-right" href="{% url 'forgot_password' %}">Forgot Password?</a>
         <div>
-            <button class="btn btn-outline-primary float-right d-flex">LogIn</button>
+            <button type="submit" name="button" class="btn btn-outline-primary float-right d-flex">LogIn</button>
         </div>
         </form>
     </div>
