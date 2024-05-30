@@ -1,11 +1,12 @@
 from django.contrib import messages
-from django.contrib.auth import login, logout
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth import logout
+from django.contrib.auth.forms import UserCreationForm
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect
 
-from decorators.post_decorator import post_method_required
+from decorators import post_method_required
 from v1.users.services.user import UserServices
+
 
 def index(request):
     return render(request, 'index.html')
