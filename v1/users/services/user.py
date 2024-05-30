@@ -3,6 +3,8 @@ from django.contrib.auth import login
 from django.shortcuts import HttpResponseRedirect
 from django.urls import reverse
 
+from v1.users.services.email_service import EmailServices
+from v1.users.services.token import TokenService
 from v1.users.validators import RequestValidators
 
 
@@ -12,9 +14,20 @@ class UserServices:
         """
         - call validate_login to validate and authenticate request data
         - login user if credentials are valid otherwise raise an error
-        - redirect user to 'home' page in case of successful login
+        - redirect user to 'index' page in case of successful login
         """
         user = RequestValidators.validate_login(request.POST)
         login(request, user)
         messages.success(request, f'You are now logged in as {user.username}.')
+        return HttpResponseRedirect(reverse('index'))
+
+    @staticmethod
+    def create_user(request):
+        """
+        """
+        user = RequestValidators.validate_signup(request.POST)
+        # EmailServices.send_email_to_client(
+        #     user, user.email, TokenService.generate_token(user.id, user.email, path_name='verify-email'),
+        # )
+        messages.success(request, f"Successful! Verify your email at {request.POST['email']}")
         return HttpResponseRedirect(reverse('index'))
