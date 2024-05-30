@@ -1,15 +1,12 @@
-from django.shortcuts import render
-
-# Create your views here.
-
-from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.models import User
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib import messages
+from django.contrib.auth import login, logout
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.shortcuts import render, redirect
+
 
 def index(request):
     return render(request, 'index.html')
+
 
 def signup(request):
     if request.method == 'POST':
@@ -20,7 +17,8 @@ def signup(request):
             return redirect('login')
     else:
         form = UserCreationForm()
-    return render(request, 'signup.html', {'form': form})
+    return render(request, 'users/signup.html', {'form': form})
+
 
 def login_view(request):
     if request.method == 'POST':
@@ -31,12 +29,14 @@ def login_view(request):
             return redirect('index')
     else:
         form = AuthenticationForm()
-    return render(request, 'login.html', {'form': form})
+    return render(request, 'users/login.html', {'form': form})
+
 
 def logout_view(request):
     logout(request)
     return redirect('login')
 
+
 def forgot_password(request):
     # Add forgot password functionality here
-    return render(request, 'forgot_password.html')
+    return render(request, 'users/forgot_password.html')
