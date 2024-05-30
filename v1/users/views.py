@@ -4,7 +4,6 @@ from django.contrib.auth.forms import UserCreationForm
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect
 
-from decorators import post_method_required
 from v1.users.services.user import UserServices
 
 
@@ -24,7 +23,6 @@ def signup(request):
     return render(request, 'users/signup.html', {'form': form})
 
 
-@post_method_required
 def login_view(request):
     """
         - call login_request service
@@ -32,7 +30,9 @@ def login_view(request):
         - on successful operation, redirect user to 'home' page
         """
     try:
-        return UserServices.login_user(request)
+        if request.method == 'POST':
+            return UserServices.login_user(request)
+        return render(request, 'users/login.html')
     except Exception as ex:
         messages.error(request, ex)
         return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
