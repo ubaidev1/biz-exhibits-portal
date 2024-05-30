@@ -12,3 +12,10 @@ class UserActions:
         user = User.objects.filter(**kwargs).exists()
         if user:
             raise BadRequest(f'User with this {field} "{kwargs.get(field)}" already exists!')
+
+    @staticmethod
+    def create_user(data):
+        """
+        create user
+        """
+        return User.objects.create_user(**data)
