@@ -1,6 +1,5 @@
 from django.contrib import messages
 from django.contrib.auth import logout
-from django.contrib.auth.forms import UserCreationForm
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect
 
@@ -12,23 +11,21 @@ def index(request):
 
 
 def signup(request):
-    if request.method == 'POST':
-        form = UserCreationForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request, 'Account created successfully')
-            return redirect('login')
-    else:
-        form = UserCreationForm()
-    return render(request, 'users/signup.html', {'form': form})
+    try:
+        if request.method == 'POST':
+            return UserServices.create_user(request)
+        return render(request, 'users/signup.html')
+    except Exception as ex:
+        messages.error(request, ex)
+        return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
 
 
 def login_view(request):
     """
-        - call login_request service
-        - catch the exception if occurs and displays message
-        - on successful operation, redirect user to 'home' page
-        """
+    - call login_request service
+    - catch the exception if occurs and displays message
+    - on successful operation, redirect user to 'home' page
+    """
     try:
         if request.method == 'POST':
             return UserServices.login_user(request)
