@@ -1,0 +1,2 @@
+from .auth_required import authentication_required
+from .post_decorator import post_method_required
