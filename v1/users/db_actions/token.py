@@ -21,3 +21,10 @@ class TokenActions:
         if not UsedToken.objects.filter(token=token).exists():
             raise BadRequest("The Link has Expired!")
         return token
+
+    @staticmethod
+    def delete_token(token):
+        """
+        Set user token as empty string
+        """
+        UsedToken.objects.filter(token=token).update(token="")
