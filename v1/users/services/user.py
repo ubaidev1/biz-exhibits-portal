@@ -37,7 +37,7 @@ class UserServices:
         EmailServices.send_email(user, TokenService.generate_token(request.META.get('HTTP_HOST'), user.id, user.email,
                                                                    path_name='verify-email'))
         messages.success(request, message=f"Successful! Verify your email at {request.POST['email']}")
-        return HttpResponseRedirect(reverse('users/login.html'))
+        return HttpResponseRedirect(reverse('login'))
 
     @staticmethod
     def verify_email(token):
@@ -47,7 +47,7 @@ class UserServices:
         user = UserActions.get_user(pk=user_id)
         TokenActions.delete_token(token)
         UserActions.activate_user(user)
-        return HttpResponseRedirect(reverse('users/login.html'))
+        return HttpResponseRedirect(reverse('login'))
 
     @staticmethod
     def forgot_password(request):
@@ -57,7 +57,7 @@ class UserServices:
                                                                    path_name='forget-password'),
                                  template_name='forget_password.html', subject="Reset Password")
         messages.success(request, message=f"Password Change Link Has Been Sent To Your Email at {email}")
-        return HttpResponseRedirect(reverse('users/login.html'))
+        return HttpResponseRedirect(reverse('index'))
 
     @staticmethod
     def reset_link(token):
