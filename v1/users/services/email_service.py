@@ -21,10 +21,8 @@ class EmailServices:
             'verification_link': verification_link
         }
         message = render_to_string(template_name, kwargs)
-
         from_email = settings.EMAIL_HOST_USER
         recipient_list = [user.email]
-
         try:
             send_mail(subject, message, from_email, recipient_list, html_message=message)
         except Exception as e:
