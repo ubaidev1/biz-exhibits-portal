@@ -3,6 +3,8 @@ from django.contrib.auth import login
 from django.shortcuts import HttpResponseRedirect
 from django.urls import reverse
 
+from v1.users.db_actions.token import TokenActions
+from v1.users.db_actions.user import UserActions
 from v1.users.services.email_service import EmailServices
 from v1.users.services.token import TokenService
 from v1.users.validators import RequestValidators
@@ -35,4 +37,14 @@ class UserServices:
         EmailServices.send_email(user, TokenService.generate_token(request.META.get('HTTP_HOST'), user.id, user.email,
                                                                    path_name='verify-email'))
         messages.success(request, message=f"Successful! Verify your email at {request.POST['email']}")
+        return HttpResponseRedirect(reverse('users/login.html'))
+
+    @staticmethod
+    def verify_email(token):
+        """
+        """
+        user_id = TokenService.verify_token(token, time=300)
+        user = UserActions.get_user(pk=user_id)
+        TokenActions.delete_token(token)
+        UserActions.activate_user(user)
         return HttpResponseRedirect(reverse('users/login.html'))
