@@ -1,3 +1,4 @@
+from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ObjectDoesNotExist, BadRequest
 from django.http import Http404
 from django.shortcuts import get_object_or_404
@@ -39,4 +40,13 @@ class UserActions:
         Update the user's 'is_active' status to True.
         """
         user.is_active = True
+        user.save()
+
+    @staticmethod
+    def set_user_password(user, password):
+        """
+        validate and set user password
+        """
+        validate_password(password)
+        user.set_password(password)
         user.save()
