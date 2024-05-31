@@ -1,3 +1,5 @@
+import uuid
+
 from django.contrib.auth import authenticate
 from django.core.exceptions import BadRequest
 
@@ -36,3 +38,25 @@ class RequestValidators:
             'is_active': False,
         }
         return UserActions.create_user(data)
+
+
+class ValueValidator:
+    @staticmethod
+    def is_valid_uuid(_id):
+        """
+        Check if a value is a valid UUID
+        """
+        try:
+            uuid.UUID(_id, version=4)
+        except ValueError:
+            raise BadRequest("Value is not a valid UUID")
+
+    @staticmethod
+    def is_valid_timestamp(timestamp):
+        """
+        Check if a value can be converted to a float
+        """
+        try:
+            float(timestamp)
+        except ValueError:
+            raise BadRequest("This is not a valid timestamp")
