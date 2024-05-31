@@ -58,3 +58,9 @@ class UserServices:
                                  template_name='forget_password.html', subject="Reset Password")
         messages.success(request, message=f"Password Change Link Has Been Sent To Your Email at {email}")
         return HttpResponseRedirect(reverse('users/login.html'))
+
+    @staticmethod
+    def reset_link(token):
+        user_id = TokenService.verify_token(token, time=300)
+        user = UserActions.get_user(pk=user_id)
+        return HttpResponseRedirect(reverse(viewname='reset_password', args=(user.id, token)))
