@@ -37,12 +37,21 @@
                 <li class="nav-item">
                     <a class="nav-link" href="#">About Us</a>
                 </li>
+                {% if user.is_authenticated %}
+                <li class="nav-item ml-0 ml-lg-4">
+                    <h1 class="carousel-title">{{user.full_name}}</h1>
+                </li>
+                <li class="nav-item ml-0 ml-lg-4">
+                    <a class="nav-link btn btn-outline-primary" href="{% url 'logout' %}">SignOut</a>
+                </li>
+                {% else %}
                 <li class="nav-item ml-0 ml-lg-4">
                     <a class="nav-link" href="{% url 'login' %}">SignIn</a>
                 </li>
                 <li class="nav-item ml-0 ml-lg-4">
                     <a class="nav-link btn btn-outline-primary" href="{% url 'signup' %}">SignUp</a>
                 </li>
+                {% endif %}
             </ul>
         </div>
     </div>
@@ -77,6 +86,20 @@
     </div>
 </section>
 
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Get all alert elements
+        const alerts = document.querySelectorAll('.alert');
+
+        // Set timeout for each alert to disappear after 10 seconds
+        alerts.forEach(alert => {
+            setTimeout(() => {
+                alert.classList.remove('show');
+                alert.classList.add('fade');
+            }, 5000); // 5 seconds
+        });
+    });
+</script>
 
 <!-- core  -->
 <script src="{% static 'propertybiz/vendors/jquery/jquery-3.4.1.js' %}"></script>
