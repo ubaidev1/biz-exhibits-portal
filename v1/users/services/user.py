@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth import login
 from django.shortcuts import HttpResponseRedirect
+from django.shortcuts import render
 from django.urls import reverse
 
 from v1.users.db_actions.token import TokenActions
@@ -60,7 +61,7 @@ class UserServices:
         return HttpResponseRedirect(reverse('index'))
 
     @staticmethod
-    def reset_link(token):
+    def reset_link(request, token):
         user_id = TokenService.verify_token(token, time=300)
         user = UserActions.get_user(pk=user_id)
-        return HttpResponseRedirect(reverse(viewname='reset_password', args=(user.id, token)))
+        return render(request, 'users/reset_password.html', context={'user_id': user.id, 'token': token})

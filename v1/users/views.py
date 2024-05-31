@@ -60,7 +60,7 @@ def forgot_password(request):
 
 def reset_link(request, token: str):
     try:
-        return UserServices.reset_link(token)
+        return UserServices.reset_link(request, token)
     except Exception as ex:
         messages.error(request, ex)
         return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
