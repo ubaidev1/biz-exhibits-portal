@@ -14,6 +14,7 @@
     <div class="card">
         <div class="card-body">
             <h5 class="text-center">SignUp</h5>
+            {% include 'messages.html' %}
             <form action="{% url 'signup' %}" method="POST">
                 <div class="form-row">
                     <div class="col form-group">
