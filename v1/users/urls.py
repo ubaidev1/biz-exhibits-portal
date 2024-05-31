@@ -11,4 +11,5 @@ urlpatterns = [
     path('verify-email/<str:token>/', verify_email, name='verify_email'),
     path('forgot-password/', forgot_password, name='forgot_password'),
     path('reset-link/<str:token>/', reset_link, name='reset_link'),
+    path('reset-password/<str:user_id>/<str:token>/', reset_password, name='reset_password'),
 ]

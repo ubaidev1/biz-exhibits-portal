@@ -64,3 +64,11 @@ def reset_link(request, token: str):
     except Exception as ex:
         messages.error(request, ex)
         return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
+
+
+def reset_password(request, user_id: str, token: str):
+    try:
+        return UserServices.reset_password(request, token, user_id)
+    except Exception as ex:
+        messages.error(request, ex)
+        return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
