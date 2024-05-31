@@ -1,8 +1,8 @@
 from django.contrib import messages
 from django.contrib.auth import login
 from django.shortcuts import HttpResponseRedirect
-from django.shortcuts import render
 from django.urls import reverse
+from django.shortcuts import render
 
 from v1.users.db_actions.token import TokenActions
 from v1.users.db_actions.user import UserActions
@@ -65,3 +65,12 @@ class UserServices:
         user_id = TokenService.verify_token(token, time=300)
         user = UserActions.get_user(pk=user_id)
         return render(request, 'users/reset_password.html', context={'user_id': user.id, 'token': token})
+
+    @staticmethod
+    def reset_password(request, token, user_id):
+        password = request.POST.get('password')
+        user = UserActions.get_user(pk=user_id)
+        UserActions.set_user_password(user, password)
+        TokenActions.delete_token(token)
+        messages.info(request, 'Password has updated Successfully!')
+        return HttpResponseRedirect(reverse(viewname='login'))
