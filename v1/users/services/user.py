@@ -22,7 +22,7 @@ class UserServices:
         user = RequestValidators.validate_login(request.POST)
         if user.is_active is False:
             EmailServices.send_email(user,
-                                     TokenService.generate_token(request.META.get('HTTP_HOST'), user.id, user.email,
+                                     TokenService.generate_token(request.META.get('HTTP_ORIGIN'), user.id, user.email,
                                                                  path_name='verify-email'))
             messages.success(request, message="We have sent you a verification link, Please Verify Your Email First!")
             return HttpResponseRedirect(reverse('index'))
@@ -35,7 +35,7 @@ class UserServices:
         """
         """
         user = RequestValidators.validate_signup(request.POST)
-        EmailServices.send_email(user, TokenService.generate_token(request.META.get('HTTP_HOST'), user.id, user.email,
+        EmailServices.send_email(user, TokenService.generate_token(request.META.get('HTTP_ORIGIN'), user.id, user.email,
                                                                    path_name='verify-email'))
         messages.success(request, message=f"Successful! Verify your email at {request.POST['email']}")
         return HttpResponseRedirect(reverse('login'))
@@ -54,7 +54,7 @@ class UserServices:
     def forgot_password(request):
         email = request.POST.get('email')
         user = UserActions.get_user(email=email)
-        EmailServices.send_email(user, TokenService.generate_token(request.META.get('HTTP_HOST'), user.id, user.email,
+        EmailServices.send_email(user, TokenService.generate_token(request.META.get('HTTP_ORIGIN'), user.id, user.email,
                                                                    path_name='forget-password'),
                                  template_name='forget_password.html', subject="Reset Password")
         messages.success(request, message=f"Password Change Link Has Been Sent To Your Email at {email}")
