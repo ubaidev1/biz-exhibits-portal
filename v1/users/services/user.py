@@ -48,3 +48,13 @@ class UserServices:
         TokenActions.delete_token(token)
         UserActions.activate_user(user)
         return HttpResponseRedirect(reverse('users/login.html'))
+
+    @staticmethod
+    def forgot_password(request):
+        email = request.POST.get('email')
+        user = UserActions.get_user(email=email)
+        EmailServices.send_email(user, TokenService.generate_token(request.META.get('HTTP_HOST'), user.id, user.email,
+                                                                   path_name='forget-password'),
+                                 template_name='forget_password.html', subject="Reset Password")
+        messages.success(request, message=f"Password Change Link Has Been Sent To Your Email at {email}")
+        return HttpResponseRedirect(reverse('users/login.html'))
