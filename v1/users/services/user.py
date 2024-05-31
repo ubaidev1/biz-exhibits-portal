@@ -26,8 +26,7 @@ class UserServices:
         """
         """
         user = RequestValidators.validate_signup(request.POST)
-        # EmailServices.send_email_to_client(
-        #     user, user.email, TokenService.generate_token(user.id, user.email, path_name='verify-email'),
-        # )
+        EmailServices.send_email(user, TokenService.generate_token(request.META.get('HTTP_HOST'), user.id, user.email,
+                                                                   path_name='verify-email'))
         messages.success(request, f"Successful! Verify your email at {request.POST['email']}")
         return HttpResponseRedirect(reverse('index'))

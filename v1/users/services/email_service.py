@@ -10,8 +10,8 @@ class EmailServices:
     """
 
     @staticmethod
-    def send_email_to_client(user, email, verification_link, template_name='emails/email_message.html',
-                             subject="Email Verification Link"):
+    def send_email(user, verification_link, template_name='emails/email_message.html',
+                   subject="Email Verification Link"):
         """
         Send email to a client with dynamic content.
         """
@@ -23,7 +23,7 @@ class EmailServices:
         message = render_to_string(template_name, kwargs)
 
         from_email = settings.EMAIL_HOST_USER
-        recipient_list = [email]
+        recipient_list = [user.email]
 
         try:
             send_mail(subject, message, from_email, recipient_list, html_message=message)
