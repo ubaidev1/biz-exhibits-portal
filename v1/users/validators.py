@@ -17,8 +17,6 @@ class RequestValidators:
         user = authenticate(username=username, password=password)
         if user is None:
             raise BadRequest('Invalid username or password.')
-        # if user.is_active is False:
-        #     raise BadRequest('Please Verify your Email First!')
         return user
 
     @staticmethod
