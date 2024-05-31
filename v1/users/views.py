@@ -63,7 +63,7 @@ def reset_link(request, token: str):
         return UserServices.reset_link(request, token)
     except Exception as ex:
         messages.error(request, ex)
-        return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
+        return redirect('login')
 
 
 def reset_password(request, user_id: str, token: str):
@@ -71,4 +71,4 @@ def reset_password(request, user_id: str, token: str):
         return UserServices.reset_password(request, token, user_id)
     except Exception as ex:
         messages.error(request, ex)
-        return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
+        return redirect('login')
