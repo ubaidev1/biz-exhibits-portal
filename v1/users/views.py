@@ -20,6 +20,14 @@ def signup(request):
         return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
 
 
+def verify_email(request, token: str):
+    try:
+        return UserServices.verify_email(token)
+    except Exception as ex:
+        messages.error(request, ex)
+        return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
+
+
 def login_view(request):
     """
     - call login_request service
