@@ -7,14 +7,14 @@ from v1.users.services.user import UserServices
 
 
 def index(request):
-    return render(request, 'index.html')
+    return render(request, template_name='index.html')
 
 
 def signup(request):
     try:
         if request.method == 'POST':
             return UserServices.create_user(request)
-        return render(request, 'users/signup.html')
+        return render(request, template_name='users/signup.html')
     except Exception as ex:
         messages.error(request, ex)
         return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
@@ -37,7 +37,7 @@ def login_view(request):
     try:
         if request.method == 'POST':
             return UserServices.login_user(request)
-        return render(request, 'users/login.html')
+        return render(request, template_name='users/login.html')
     except Exception as ex:
         messages.error(request, ex)
         return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
@@ -49,5 +49,10 @@ def logout_view(request):
 
 
 def forgot_password(request):
-    # Add forgot password functionality here
-    return render(request, 'users/forgot_password.html')
+    try:
+        if request.method == 'POST':
+            return UserServices.forgot_password(request)
+        return render(request, template_name='users/forgot_password.html')
+    except Exception as ex:
+        messages.error(request, ex)
+        return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
