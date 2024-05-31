@@ -55,8 +55,8 @@ class UserServices:
         email = request.POST.get('email')
         user = UserActions.get_user(email=email)
         EmailServices.send_email(user, TokenService.generate_token(request.META.get('HTTP_ORIGIN'), user.id, user.email,
-                                                                   path_name='forget-password'),
-                                 template_name='forget_password.html', subject="Reset Password")
+                                                                   path_name='reset-link'),
+                                 template_name='emails/forget_password.html', subject="Reset Password")
         messages.success(request, message=f"Password Change Link Has Been Sent To Your Email at {email}")
         return HttpResponseRedirect(reverse('index'))
 
