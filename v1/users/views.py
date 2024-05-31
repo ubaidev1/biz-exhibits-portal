@@ -56,3 +56,19 @@ def forgot_password(request):
     except Exception as ex:
         messages.error(request, ex)
         return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
+
+
+def reset_link(request, token: str):
+    try:
+        return UserServices.reset_link(request, token)
+    except Exception as ex:
+        messages.error(request, ex)
+        return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
+
+
+def reset_password(request, user_id: str, token: str):
+    try:
+        return UserServices.reset_password(request, token, user_id)
+    except Exception as ex:
+        messages.error(request, ex)
+        return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
