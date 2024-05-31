@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth import logout
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect
+from django.urls import reverse
 
 from v1.users.services.user import UserServices
 
@@ -63,7 +64,7 @@ def reset_link(request, token: str):
         return UserServices.reset_link(request, token)
     except Exception as ex:
         messages.error(request, ex)
-        return redirect('login')
+        return HttpResponseRedirect(reverse('login'))
 
 
 def reset_password(request, user_id: str, token: str):
@@ -71,4 +72,4 @@ def reset_password(request, user_id: str, token: str):
         return UserServices.reset_password(request, token, user_id)
     except Exception as ex:
         messages.error(request, ex)
-        return redirect('login')
+        return HttpResponseRedirect(reverse('login'))
