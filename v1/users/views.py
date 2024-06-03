@@ -4,11 +4,12 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect
 from django.urls import reverse
 
+from v1.businesses.db_actions.business import BusinessActions
 from v1.users.services.user import UserServices
 
 
 def index(request):
-    return render(request, template_name='index.html')
+    return render(request, 'index.html', {'businesses': BusinessActions.get_businesses()})
 
 
 def signup(request):
