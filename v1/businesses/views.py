@@ -12,20 +12,8 @@ def details(request):
     return render(request, template_name='business/details.html')
 
 
-def about(request):
-    return render(request, template_name='business/about.html')
-
-
 def favourites(request):
     return render(request, template_name='business/favourites.html')
-
-
-def payment_modal(request):
-    return render(request, template_name='business/payment_modal.html')
-
-
-def profile(request):
-    return render(request, template_name='business/profile.html')
 
 
 def search(request):

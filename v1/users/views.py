@@ -73,3 +73,14 @@ def reset_password(request, user_id: str, token: str):
     except Exception as ex:
         messages.error(request, ex)
         return HttpResponseRedirect(reverse('login'))
+
+
+def about(request):
+    return render(request, template_name='business/about.html')
+
+def payment_modal(request):
+    return render(request, template_name='business/payment_modal.html')
+
+
+def profile(request):
+    return render(request, template_name='business/profile.html')
