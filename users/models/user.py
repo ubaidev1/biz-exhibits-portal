@@ -18,6 +18,7 @@ class User(AbstractUser, BaseModel):
     )
     first_name = models.CharField(max_length=150)
     last_name = models.CharField(max_length=150)
+    is_verified = models.BooleanField(default=False)
 
     objects = UserManager()
 
