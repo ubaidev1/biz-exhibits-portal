@@ -1,9 +1,10 @@
 from django.db import models
 
 from businesses.models.tag import Tag
+from users.models.base import BaseModel
 
 
-class Business(models.Model):
+class Business(BaseModel):
     company_name = models.CharField(max_length=255)
     tag = models.ForeignKey(Tag, on_delete=models.CASCADE, related_name='businesses')
     product = models.JSONField(default=list)
