@@ -78,6 +78,7 @@ def reset_password(request, user_id: str, token: str):
 def about(request):
     return render(request, template_name='business/about.html')
 
+
 def payment_modal(request):
     return render(request, template_name='business/payment_modal.html')
 
