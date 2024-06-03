@@ -35,7 +35,6 @@ class RequestValidators:
             'password': data.get('password', '').strip(),
             'first_name': data.get('first_name').strip(),
             'last_name': data.get('last_name').strip(),
-            'is_active': False,
         }
         return UserActions.create_user(data)
 

@@ -5,6 +5,7 @@ from django.shortcuts import render, redirect
 from django.urls import reverse
 
 from v1.businesses.db_actions.business import BusinessActions
+from decorators import authentication_required
 from v1.users.services.user import UserServices
 
 
@@ -47,6 +48,7 @@ def login_view(request):
 
 def logout_view(request):
     logout(request)
+    messages.success(request, message='You are now logged out.')
     return redirect('login')
 
 
@@ -74,3 +76,8 @@ def reset_password(request, user_id: str, token: str):
     except Exception as ex:
         messages.error(request, ex)
         return HttpResponseRedirect(reverse('login'))
+
+
+@authentication_required
+def profile(request):
+    return render(request, template_name='users/profile.html')
