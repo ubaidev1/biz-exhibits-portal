@@ -3,6 +3,7 @@
         <div class="col-md-10 col-lg-8">
             {% for business in businesses %}
             <div class="card mt-5 pt-3">
+                <a href="{% url 'business_details' business.id %}" class="card-link">
                 <div class="card-body">
                     <h5 class="exhibitor-name">{{ business.company_name }}</h5>
                     <span class="xs-font principal">{{ business.owner }}</span>
@@ -13,12 +14,19 @@
                         {% endfor %}
                     </div>
                 </div>
+                </a>
             </div>
             {% endfor %}
         </div>
     </div>
 </div>
 
+<style>
+    .card-link {
+        text-decoration: none;
+        color: inherit;
+    }
+</style>
 
 
 
