@@ -18,6 +18,9 @@
     <!-- Bootstrap + Ollie main styles -->
     <link rel="stylesheet" href="{% static 'propertybiz/css/ollie.css' %}">
 
+    <!-- Style sheet-->
+    <link rel="stylesheet" href="{% static 'propertybiz/style.css' %}">
+
 </head>
 <body>
 <nav id="scrollspy" class="navbar navbar-light bg-light navbar-expand-lg fixed-top" data-spy="affix"
@@ -39,7 +42,10 @@
                 </li>
                 {% if user.is_authenticated %}
                 <li class="nav-item ml-0 ml-lg-4">
-                    <h1 class="carousel-title">{{user.full_name}}</h1>
+                    <h4>{{user.full_name}}</h4>
+                </li>
+                <li class="nav-item ml-0 ml-lg-4">
+                    <a class="nav-link btn btn-outline-primary" href="{% url 'profile' %}">Profile</a>
                 </li>
                 <li class="nav-item ml-0 ml-lg-4">
                     <a class="nav-link btn btn-outline-primary" href="{% url 'logout' %}">SignOut</a>

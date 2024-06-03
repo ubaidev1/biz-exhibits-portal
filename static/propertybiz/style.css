@@ -19,3 +19,21 @@ form {
 input, button, select {
     margin-top: 10px;
 }
+
+.tags {
+ padding: 5px 15px;
+    margin: 5px;
+    font-size: 0.8rem;
+    font-weight: normal;
+    background-color: #777777;;
+    color: #000;
+}
+
+.d-flex.flex-wrap {
+    gap: 3px;
+    margin-bottom: 10px;
+}
+
+.principal {
+    font-size: 15px;
+    }
