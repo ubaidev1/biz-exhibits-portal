@@ -7,6 +7,5 @@ from v1.businesses.pagination import CustomPagination
 def business_listing(request):
     queryset = BusinessActions.get_businesses()
     paginator = CustomPagination()
-    result_page = paginator.paginate_queryset(queryset, request)
-    data = paginator.get_paginated_response(result_page)
-    return render(request, 'index.html', {'businesses': data})
+    result = paginator.get_paginated_response(int(request.GET.get('page', 1)), queryset)
+    return render(request, 'index.html', {'businesses': result})

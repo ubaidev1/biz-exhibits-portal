@@ -1,15 +1,16 @@
-from rest_framework.pagination import PageNumberPagination
-
-
-class CustomPagination(PageNumberPagination):
+class CustomPagination:
     page_size = 10
 
-    def get_paginated_response(self, data):
+    def get_paginated_response(self, page, data):
+        if page == 1:
+            data = data[:self.page_size]
+        else:
+            end = self.page_size * page
+            offset = end - self.page_size + 1
+            data = data[offset:end]
         return {
-            'count': self.page.paginator.count,
-            'next': self.get_next_link(),
-            'previous': self.get_previous_link(),
-            'current_page': int(self.request.query_params.get('page', 1)),
+            # 'count': data.count(),
+            'current_page': page,
             'page_size': self.page_size,
             'results': data,
         }
