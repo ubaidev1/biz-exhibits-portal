@@ -46,6 +46,7 @@ def login_view(request):
 
 def logout_view(request):
     logout(request)
+    messages.success(request, message='You are now logged out.')
     return redirect('login')
 
 
