@@ -43,6 +43,14 @@ class UserActions:
         user.save()
 
     @staticmethod
+    def verified_user(user):
+        """
+        Update the user's 'is_verified' status to True.
+        """
+        user.is_verified = True
+        user.save()
+
+    @staticmethod
     def set_user_password(user, password):
         """
         validate and set user password
