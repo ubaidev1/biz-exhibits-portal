@@ -85,7 +85,9 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="demo">
+
+        <form action="{% url 'index' %}" method="post" id="tag-form">
+            {% csrf_token %}
             <div class="dropdown">
                 <a class="dropdown-toggle dropdownSearchTags" href="#" role="button" id="dropdownMenuLink"
                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsTags()">
@@ -94,62 +96,69 @@
                 <div class="dropdown-menu" id="dropdown-menu-tags" aria-labelledby="dropdownMenuLink"
                      onclick="stopPropagation(event)">
                     <div class="row">
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
+                        {% for tag in tag_obj %}
+                        <div class="col-6 my-1">
+                            <label class="label mr-sm-1" for="tagCheckbox{{ forloop.counter }}">
+                                {{ tag.name }}
+                            </label>
+                            <input name="tag" type="checkbox" value="{{ tag.name }}"
+                                   id="tagCheckbox{{ forloop.counter }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary my-1 mr-sm-2">Submit</button>
+            </div>
+        </form>
+        </form>
+        <form action="{% url 'index' %}" method="get">
+            <div class="form-group">
+                <div class="dropdown">
+                    <a class="dropdown-toggle dropdownSearch" href="#" role="button" id="dropdownMenuLink"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsSearch()">
+                        <i class="ti-search"></i>
+                    </a>
+                    <div class="dropdown-menu" id="dropdown-menu-search" aria-labelledby="dropdownMenuLink"
+                         onclick="stopPropagation(event)">
+                        <input name="q" type="text" placeholder="Search..." class="form-control my-1 mr-sm-2">
                     </div>
                 </div>
             </div>
-        </div>
+        </form>
+    </div>
 
-        <div class="demo">
-            <div class="dropdown">
-                <a class="dropdown-toggle dropdownSearch" href="#" role="button" id="dropdownMenuLink"
-                   data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsSearch()">
-                    <i class="ti-search"></i>
-                </a>
-                <div class="dropdown-menu" id="dropdown-menu-search" aria-labelledby="dropdownMenuLink"
-                     onclick="stopPropagation(event)">
-                    <input type="text" class="form-control">
-                </div>
-            </div>
-        </div>
 
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'index' %}">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">About Us</a>
-                </li>
-                {% if user.is_authenticated %}
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'user_favorites' %}">Favourites</a>
-                </li>
-                <li class="nav-item ml-0 ml-lg-4">
-                    <h4>{{user.full_name}}</h4>
-                </li>
-                <li class="nav-item ml-0 ml-lg-4">
-                    <a class="nav-link btn btn-outline-primary" href="{% url 'profile' %}">Profile</a>
-                </li>
-                <li class="nav-item ml-0 ml-lg-4">
-                    <a class="nav-link btn btn-outline-primary" href="{% url 'logout' %}">SignOut</a>
-                </li>
-                {% else %}
-                <li class="nav-item ml-0 ml-lg-4">
-                    <a class="nav-link" href="{% url 'login' %}">SignIn</a>
-                </li>
-                <li class="nav-item ml-0 ml-lg-4">
-                    <a class="nav-link btn btn-outline-primary" href="{% url 'signup' %}">SignUp</a>
-                </li>
-                {% endif %}
-            </ul>
-        </div>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'index' %}">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">About Us</a>
+            </li>
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'user_favorites' %}">Favourites</a>
+            </li>
+            <li class="nav-item ml-0 ml-lg-4">
+                <h4>{{user.full_name}}</h4>
+            </li>
+            <li class="nav-item ml-0 ml-lg-4">
+                <a class="nav-link btn btn-outline-primary" href="{% url 'profile' %}">Profile</a>
+            </li>
+            <li class="nav-item ml-0 ml-lg-4">
+                <a class="nav-link btn btn-outline-primary" href="{% url 'logout' %}">SignOut</a>
+            </li>
+            {% else %}
+            <li class="nav-item ml-0 ml-lg-4">
+                <a class="nav-link" href="{% url 'login' %}">SignIn</a>
+            </li>
+            <li class="nav-item ml-0 ml-lg-4">
+                <a class="nav-link btn btn-outline-primary" href="{% url 'signup' %}">SignUp</a>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
     </div>
 </nav>
 
