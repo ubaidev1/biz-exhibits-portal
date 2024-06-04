@@ -1,13 +1,16 @@
 from django.contrib import messages
 from django.contrib.auth import logout
+from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import HttpResponseRedirect
-from django.shortcuts import render, redirect
+from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
 
+from businesses.models import Business
 from businesses.models import Tag
 from decorators import authentication_required
+from users.models import UserFavourite
 from v1.businesses.db_actions.business import BusinessActions
 from v1.users.services.user import UserServices
 
@@ -21,13 +24,47 @@ def index(request):
     if selected_tags:
         tag_objects = Tag.objects.filter(name__in=selected_tags)
         queryset = queryset.filter(tag__in=tag_objects).distinct()
-        print(queryset.count())
 
     paginator = Paginator(queryset, 10)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
     tag_obj = Tag.objects.all()
+    if request.user.is_authenticated:
+        for business in page_obj:
+            business.is_favorite = business.user_favourites.filter(user=request.user).exists()
+    else:
+        for business in page_obj:
+            business.is_favorite = False  # Default to not favorite for unauthenticated users
+
     return render(request, 'index.html', {'page_obj': page_obj, 'tag_obj': tag_obj})
+
+
+@login_required
+def toggle_favorite(request, business_id):
+    business = get_object_or_404(Business, pk=business_id)
+    user = request.user
+
+    favorite, created = UserFavourite.objects.get_or_create(user=user, business=business)
+    if created:
+        messages.success(request, 'Added to favorites.')
+    else:
+        favorite.delete()
+        messages.success(request, 'Removed from favorites.')
+
+    return redirect(request.META.get('HTTP_REFERER'))
+
+
+@login_required
+def user_favorites(request):
+    user = request.user
+    favorite_businesses = Business.objects.filter(user_favourites__user=user)
+    paginator = Paginator(favorite_businesses, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    for business in page_obj:
+        business.is_favorite = True
+    return render(request, 'business/favourites.html', {'page_obj': page_obj})
 
 
 def signup(request):

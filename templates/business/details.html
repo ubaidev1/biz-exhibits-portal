@@ -7,9 +7,25 @@
     <div class="row justify-content-center">
         <div class="col-md-10 col-lg-8">
             <div class="card mt-5 pt-3">
-                <div class="card-body">
-                    <h1 class="card-title">{{ business.company_name }}</h1>
-                    <p>{{ business.owner }}</p>
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="card-title">{{ business.company_name }}</h1>
+                        <p>{{ business.owner }}</p>
+                    </div>
+                    {% if request.user.is_authenticated %}
+                    <div class="favorite-form">
+                        <form action="{% url 'toggle_favorite' business.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-link p-0 m-0">
+                                {% if business.is_favorite %}
+                                <i class="fas fa-heart text-danger"></i>
+                                {% else %}
+                                <i class="fas fa-heart text-muted"></i>
+                                {% endif %}
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -18,7 +34,7 @@
         <div class="col-md-10 col-lg-8">
             <div class="card mt-3 pt-2">
                 <div class="card-body">
-                    <div >
+                    <div>
                         <h6>Main Keywords</h6>
                         <div class="d-flex flex-wrap">
                             {% for keyword in business.main_keywords %}
@@ -50,7 +66,8 @@
                         <div class="col-md-6">
                             <div><p class="m-0">Employees</p><h6>{{ business.enterprise_scale }}</h6></div>
                             <div><p class="m-0">Founding Year</p><h6>{{ business.established }}</h6></div>
-                            <div><p class="m-0">Nature of Enterprise</p><h6>{{ business.nature_of_enterprise }}</h6></div>
+                            <div><p class="m-0">Nature of Enterprise</p><h6>{{ business.nature_of_enterprise }}</h6>
+                            </div>
                             <div><p class="m-0">Trade Form</p><h6>{{ business.trade_form }}</h6></div>
                             <div><p class="m-0">Website</p><h6>{{ business.official_website }}</h6></div>
 
