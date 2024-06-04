@@ -42,6 +42,32 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="col-md-12 mt-3">
+                            <h6>Subscribed</h6>
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-text">{{user.subscribed}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% if user.subscribed %}
+                        <div class="col-md-12 mt-3">
+                            <h6>Product Name</h6>
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-text">{{user.product_name}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <h6>Price</h6>
+                            <div class="card">
+                                <div class="card-body">
+                                    <p class="card-text">{{user.price}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
                     </div>
                 </div>
             </div>
