@@ -1,16 +1,23 @@
 from django.contrib import messages
 from django.contrib.auth import logout
+from django.core.paginator import Paginator
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect
 from django.urls import reverse
 
-from v1.businesses.db_actions.business import BusinessActions
 from decorators import authentication_required
+from v1.businesses.db_actions.business import BusinessActions
 from v1.users.services.user import UserServices
 
 
 def index(request):
-    return render(request, 'index.html', {'businesses': BusinessActions.get_businesses()})
+    queryset = BusinessActions.get_businesses()
+    paginator = Paginator(queryset, 2)
+
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    return render(request, 'index.html', {'page_obj': page_obj})
 
 
 def signup(request):

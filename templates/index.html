@@ -3,7 +3,6 @@
 {% block content %}
 {% load static %}
 
-
 <div>
     <header id="home" class="header">
         <div class="overlay"></div>
@@ -20,15 +19,32 @@
                 </div>
             </div>
         </div>
-
     </header>
+
     <section class="section" id="portfolio">
         <div class="container">
             <h3 class="section-title pb-4">Top CPAs for VC Funded Startups</h3>
 
-            <!--Include listing.html template-->
+            <!-- Include listing.html template -->
             <div>
                 {% include 'business/listing.html' %}
+            </div>
+
+            <!-- Pagination Controls -->
+            <div class="pagination mt-4 d-flex justify-content-center align-items-center">
+                {% if page_obj.has_previous %}
+                <a href="?page=1" class="btn btn-secondary mr-2">&laquo; First</a>
+                <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-secondary mr-2">Previous</a>
+                {% endif %}
+
+                <span class="current mx-3">
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+                </span>
+
+                {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}" class="btn btn-secondary ml-2">Next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-secondary ml-2">Last &raquo;</a>
+                {% endif %}
             </div>
         </div>
     </section>
