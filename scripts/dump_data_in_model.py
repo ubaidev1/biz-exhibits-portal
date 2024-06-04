@@ -100,7 +100,7 @@ def process_row(row, tags):
 
 
 def main():
-    df = pd.read_excel(f'{BASE_DIR}\\scripts\\ChinaBizList.xlsx')
+    df = pd.read_excel('scripts/ChinaBizList.xlsx')
 
     unique_tags = set()
     for tags_str in df['Product ']:
