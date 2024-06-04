@@ -14,4 +14,5 @@ urlpatterns = [
     path('reset-password/<str:user_id>/<str:token>/', reset_password, name='reset_password'),
     path('about', about, name='about'),
     path('payment_modal', payment_modal, name='payment_modal'),
+    path('search/', SearchResultsList.as_view(), name='search_results'),
 ]
