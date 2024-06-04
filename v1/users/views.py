@@ -1,13 +1,11 @@
 from django.contrib import messages
 from django.contrib.auth import logout
 from django.core.paginator import Paginator
-from django.db.models import Q
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect
 from django.urls import reverse
-from django.views.generic import ListView
 
-from businesses.models import Business
+from businesses.models import Tag
 from decorators import authentication_required
 from v1.businesses.db_actions.business import BusinessActions
 from v1.users.services.user import UserServices
@@ -19,8 +17,8 @@ def index(request):
 
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
-
-    return render(request, 'index.html', {'page_obj': page_obj})
+    tag_obj = Tag.objects.all()
+    return render(request, 'index.html', {'page_obj': page_obj, 'tag_obj': tag_obj})
 
 
 def signup(request):
@@ -99,13 +97,3 @@ def payment_modal(request):
 @authentication_required
 def profile(request):
     return render(request, template_name='users/profile.html')
-
-
-class SearchResultsList(ListView):
-    model = Business
-    template_name = "index.html"
-
-    def get_queryset(self):
-        query = self.request.GET.get('q')
-        object_list = Business.objects.filter(Q(company_name__icontains=query) | Q(tag__name__icontains=query))
-        return object_list
