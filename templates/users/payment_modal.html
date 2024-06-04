@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+<style>
+    .login{
+        margin-top: 150px;
+        width: 450px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+</style>
+<div class="login">
+    <div class="card">
+        <div class="card-body">
+            <h5 class="text-center">Buy Lifetime Subscription</h5>
+            {% include 'messages.html' %}
+            <form action="{% url 'payment' %}" method="POST">
+                <div class="form-row">
+                    <div class="col form-group">
+                        <label class="m-0">Card Name</label>
+                        <input type="text" name="name" required placeholder="Name on Card" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col form-group">
+                        <label class="m-0">card_number</label>
+                        <input type="number" name="card_number" required placeholder="**** **** **** ****" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col form-group">
+                        <label class="m-0">Expiry Month</label>
+                        <input type="number" name="exp_month" required placeholder="11" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col form-group">
+                        <label class="m-0">Expiry Year</label>
+                        <input type="number" name="exp_year" required placeholder="30" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col form-group">
+                        <label class="m-0">CVC</label>
+                        <input type="number" name="cvc" required placeholder="123" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col form-group">
+                        <label class="m-0">Postal Code</label>
+                        <input type="text" name="cvc" required placeholder="" class="form-control">
+                    </div>
+                </div>
+                {% csrf_token %}
+                <button class="btn btn-outline-primary float-right"><a href="{% url 'index' %}">SKIP</a></button>
+                <button type="submit" name="button" class="btn btn-outline-primary float-right">Subscribe</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
