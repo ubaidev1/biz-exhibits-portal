@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth import logout
 from django.core.paginator import Paginator
+from django.db.models import Q
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect
 from django.urls import reverse
@@ -13,8 +14,16 @@ from v1.users.services.user import UserServices
 
 def index(request):
     queryset = BusinessActions.get_businesses()
-    paginator = Paginator(queryset, 10)
+    query = request.GET.get('q')
+    if query:
+        queryset = queryset.filter(Q(company_name__icontains=query) | Q(tag__name__icontains=query))
+    selected_tags = request.POST.getlist('tag')
+    if selected_tags:
+        tag_objects = Tag.objects.filter(name__in=selected_tags)
+        queryset = queryset.filter(tag__in=tag_objects).distinct()
+        print(queryset.count())
 
+    paginator = Paginator(queryset, 10)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
     tag_obj = Tag.objects.all()
