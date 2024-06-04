@@ -103,7 +103,7 @@ def profile(request):
 
 class SearchResultsList(ListView):
     model = Business
-    template_name = "listing.html"
+    template_name = "index.html"
 
     def get_queryset(self):
         query = self.request.GET.get('q')
