@@ -1,7 +1,7 @@
 <div class="container-fluid" style="background-color: #f8f9fa; min-height: 100vh;">
     <div class="row justify-content-center">
         <div class="col-md-10 col-lg-8">
-            {% for business in businesses %}
+            {% for business in page_obj %}
             <div class="card mt-5 pt-3">
                 <a href="{% url 'business_details' business.id %}" class="card-link">
                 <div class="card-body">
