@@ -4,7 +4,6 @@ import pandas as pd
 from django.db import transaction
 
 from businesses.models import Business, Tag
-from property_project.settings import BASE_DIR
 
 
 def process_row(row, tags):
@@ -98,11 +97,9 @@ def process_row(row, tags):
         business.tag.set(tags)
         print(f"Business created: {business}")
 
-    print(f"Business fields are created as: {Business.objects.all()}")
-
 
 def main():
-    df = pd.read_excel(f'{BASE_DIR}\\Scripts\\ChinaBizList.xlsx')
+    df = pd.read_excel('ChinaBizList.xlsx')
 
     unique_tags = set()
     for tags_str in df['Product ']:
@@ -113,8 +110,8 @@ def main():
                 if tag not in unique_tags:
                     unique_tags.add(tag)
                     Tag.objects.create(name=tag)
-    print("All  tags created ")
-    print(Tag.objects.all())
+    print("All tags created ")
+
     for index, row in df.iterrows():
         tags = []
         tags_str = row['Product ']
