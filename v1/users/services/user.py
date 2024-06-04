@@ -48,6 +48,7 @@ class UserServices:
         user = UserActions.get_user(pk=user_id)
         TokenActions.delete_token(token)
         UserActions.activate_user(user)
+        UserActions.verified_user(user)
         return HttpResponseRedirect(reverse('login'))
 
     @staticmethod
