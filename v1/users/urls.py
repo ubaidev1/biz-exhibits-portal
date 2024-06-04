@@ -15,4 +15,7 @@ urlpatterns = [
     path('about', about, name='about'),
     path('payment_modal', payment_modal, name='payment_modal'),
     path('profile', profile, name='profile'),
+    path('toggle_favorite/<str:business_id>/', toggle_favorite, name='toggle_favorite'),
+    path('favorites/', user_favorites, name='user_favorites'),
+
 ]
