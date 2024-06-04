@@ -10,6 +10,7 @@
 
     <!-- font icons -->
     <link rel="stylesheet" href="{% static 'propertybiz/vendors/themify-icons/css/themify-icons.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
     <!-- owl carousel -->
     <link rel="stylesheet" href="{% static 'propertybiz/vendors/owl-carousel/css/owl.carousel.css' %}">
@@ -111,7 +112,8 @@
                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsSearch()">
                     <i class="ti-search"></i>
                 </a>
-                <div class="dropdown-menu" id="dropdown-menu-search" aria-labelledby="dropdownMenuLink" onclick="stopPropagation(event)">
+                <div class="dropdown-menu" id="dropdown-menu-search" aria-labelledby="dropdownMenuLink"
+                     onclick="stopPropagation(event)">
                     <input type="text" class="form-control">
                 </div>
             </div>
@@ -126,6 +128,9 @@
                     <a class="nav-link" href="#">About Us</a>
                 </li>
                 {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'user_favorites' %}">Favourites</a>
+                </li>
                 <li class="nav-item ml-0 ml-lg-4">
                     <h4>{{user.full_name}}</h4>
                 </li>

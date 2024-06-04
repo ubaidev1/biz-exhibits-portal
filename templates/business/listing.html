@@ -1,33 +1,43 @@
-<div class="container-fluid" style="background-color: #f8f9fa; min-height: 100vh;">
-    <div class="row justify-content-center">
-        <div class="col-md-10 col-lg-8">
-            {% for business in page_obj %}
-            <div class="card mt-5 pt-3">
-                <a href="{% url 'business_details' business.id %}" class="card-link">
-                <div class="card-body">
-                    <h5 class="exhibitor-name">{{ business.company_name }}</h5>
-                    <span class="xs-font principal">{{ business.owner }}</span>
-                    <p class="mt-3">{{ business.address }}</p>
-                    <div class="d-flex flex-wrap">
-                        {% for tag in business.tag.all %}
-                        <span class="badge tags">{{ tag.name }}</span>
-                        {% endfor %}
-                    </div>
+{% for business in page_obj %}
+<div class="card mt-5 pt-3">
+    <div class="card-body d-flex justify-content-between align-items-start">
+        <div>
+            <a href="{% url 'business_details' business.id %}" class="card-link">
+                <h5 class="exhibitor-name">{{ business.company_name }}</h5>
+                <span class="xs-font principal">{{ business.owner }}</span>
+                <p class="mt-3">{{ business.address }}</p>
+                <div class="d-flex flex-wrap">
+                    {% for tag in business.tag.all %}
+                    <span class="badge tags">{{ tag.name }}</span>
+                    {% endfor %}
                 </div>
-                </a>
-            </div>
-            {% endfor %}
+            </a>
         </div>
+        {% if request.user.is_authenticated %}
+        <div class="favorite-form">
+            <form action="{% url 'toggle_favorite' business.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-link p-0 m-0">
+                    {% if business.is_favorite %}
+                    <i class="fas fa-heart text-danger"></i>
+                    {% else %}
+                    <i class="fas fa-heart text-muted"></i>
+                    {% endif %}
+                </button>
+            </form>
+        </div>
+        {% endif %}
     </div>
 </div>
+{% endfor %}
 
 <style>
     .card-link {
         text-decoration: none;
         color: inherit;
     }
+    .favorite-form {
+        display: flex;
+        align-items: center;
+    }
 </style>
-
-
-
-
