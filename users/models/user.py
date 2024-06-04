@@ -19,6 +19,9 @@ class User(AbstractUser, BaseModel):
     first_name = models.CharField(max_length=150)
     last_name = models.CharField(max_length=150)
     is_verified = models.BooleanField(default=False)
+    subscribed = models.BooleanField(default=False)
+    product_name = models.CharField(default="")
+    price = models.CharField(default="")
 
     objects = UserManager()
 
