@@ -12,7 +12,7 @@ from v1.users.services.user import UserServices
 
 def index(request):
     queryset = BusinessActions.get_businesses()
-    paginator = Paginator(queryset, 2)
+    paginator = Paginator(queryset, 10)
 
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
