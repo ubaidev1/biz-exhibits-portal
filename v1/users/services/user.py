@@ -27,7 +27,7 @@ class UserServices:
             messages.success(request, message="We have sent you a verification link, Please Verify Your Email First!")
             return HttpResponseRedirect(reverse('login'))
         login(request, user)
-        messages.success(request, f'You are now logged in as {user.username}.')
+        messages.success(request, f'You are now logged in as {user.email}.')
         return HttpResponseRedirect(reverse('index'))
 
     @staticmethod
