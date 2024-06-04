@@ -1,7 +1,7 @@
+from django.shortcuts import get_object_or_404
 from django.shortcuts import render
 
-from v1.businesses.db_actions.business import BusinessActions
-from v1.businesses.pagination import CustomPagination
+from businesses.models import Business
 
 
 def business_listing(request):
@@ -25,3 +25,8 @@ def search(request):
 
 def tags(request):
     return render(request, template_name='business/tags.html')
+
+  
+def business_details(request, pk):
+    business = get_object_or_404(Business, pk=pk)
+    return render(request, 'business/details.html', {'business': business})
