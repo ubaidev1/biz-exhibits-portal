@@ -67,6 +67,14 @@
                                 </div>
                             </div>
                         </div>
+                        {% else %}
+                        <div>
+                            {% csrf_token %}
+                            <button name="button" class="btn btn-outline-primary float-right d-flex"
+                                    onclick="callPayment()">
+                                Subscribe
+                            </button>
+                        </div>
                         {% endif %}
                     </div>
                 </div>
@@ -74,5 +82,12 @@
         </div>
     </div>
 </div>
+
+<script>
+  function callPayment() {
+    var url = "{% url 'payment' %}";
+    window.location.replace(url);
+  }
+</script>
 
 {% endblock %}
