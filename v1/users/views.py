@@ -4,6 +4,7 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect
 from django.urls import reverse
 
+from decorators import authentication_required
 from v1.users.services.user import UserServices
 
 
@@ -46,6 +47,7 @@ def login_view(request):
 
 def logout_view(request):
     logout(request)
+    messages.success(request, message='You are now logged out.')
     return redirect('login')
 
 
@@ -83,5 +85,6 @@ def payment_modal(request):
     return render(request, template_name='business/payment_modal.html')
 
 
+@authentication_required
 def profile(request):
-    return render(request, template_name='business/profile.html')
+    return render(request, template_name='users/profile.html')
