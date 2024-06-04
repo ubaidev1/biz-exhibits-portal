@@ -84,27 +84,25 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="demo">
-            <div class="dropdown">
-                <a class="dropdown-toggle dropdownSearchTags" href="#" role="button" id="dropdownMenuLink"
-                   data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsTags()">
-                    Search Tags
-                </a>
-                <div class="dropdown-menu" id="dropdown-menu-tags" aria-labelledby="dropdownMenuLink"
-                     onclick="stopPropagation(event)">
-                    <div class="row">
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
-                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
+        <form method="get">
+            <div class="form-group">
+                <div class="dropdown">
+                    <a class="dropdown-toggle dropdownSearchTags" href="#" role="button" id="dropdownMenuLink"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsTags()">
+                        Search Tags
+                    </a>
+                    <div class="dropdown-menu" id="dropdown-menu-tags" aria-labelledby="dropdownMenuLink"
+                         onclick="stopPropagation(event)">
+                        <div class="row">
+                            {% for tag in tag_obj %}
+                            <div class="col-6"><label><input type="checkbox">{{ tag.name }}</label></div>
+                            {% endfor %}
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <form action="{% url 'search_results' %}" method="get">
+        </form>
+        <form action="{% url 'search' %}" method="get">
             <div class="form-group">
                 <div class="dropdown">
                     <a class="dropdown-toggle dropdownSearch" href="#" role="button" id="dropdownMenuLink"
