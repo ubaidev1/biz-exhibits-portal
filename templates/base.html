@@ -20,7 +20,59 @@
 
     <!-- Style sheet-->
     <link rel="stylesheet" href="{% static 'propertybiz/style.css' %}">
+    <script>
+        function toggleTagsSearch() {
+            if ($('#dropdown-menu-search').hasClass('show')) {
+                $('#dropdown-menu-search').addClass('show')
+            } else {
+                $('#dropdown-menu-search').removeClass('show')
+            }
+        }
 
+        function toggleTagsTags() {
+            if ($('#dropdown-menu-tags').hasClass('show')) {
+                $('#dropdown-menu-tags').addClass('show')
+            } else {
+                $('#dropdown-menu-tags').removeClass('show')
+            }
+        }
+
+        function stopPropagation(event) {
+            event.stopPropagation();
+        }
+    </script>
+    <style>
+        .dropdown-toggle::after {
+            display: none;
+        }
+
+        .dropdownSearch {
+            font-size: 22px;
+            margin-left: 30px;
+        }
+
+        #dropdown-menu-search {
+            width: 280px;
+            padding: 10px;
+        }
+
+        .dropdownSearchTags {
+            font-size: 18px;
+            margin-left: 20px;
+        }
+
+        #dropdown-menu-tags {
+            width: 480px;
+            padding: 10px;
+        }
+
+        #dropdown-menu-tags input {
+            margin-right: 10px;
+        }
+        .heartFill{
+            color: darkred;
+        }
+    </style>
 </head>
 <body>
 <nav id="scrollspy" class="navbar navbar-light bg-light navbar-expand-lg fixed-top" data-spy="affix"
@@ -31,6 +83,39 @@
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
+
+        <div class="demo">
+            <div class="dropdown">
+                <a class="dropdown-toggle dropdownSearchTags" href="#" role="button" id="dropdownMenuLink"
+                   data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsTags()">
+                    Search Tags
+                </a>
+                <div class="dropdown-menu" id="dropdown-menu-tags" aria-labelledby="dropdownMenuLink"
+                     onclick="stopPropagation(event)">
+                    <div class="row">
+                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
+                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
+                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
+                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
+                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
+                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
+                        <div class="col-6"><label><input type="checkbox">Tags 01</label></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo">
+            <div class="dropdown">
+                <a class="dropdown-toggle dropdownSearch" href="#" role="button" id="dropdownMenuLink"
+                   data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsSearch()">
+                    <i class="ti-search"></i>
+                </a>
+                <div class="dropdown-menu" id="dropdown-menu-search" aria-labelledby="dropdownMenuLink" onclick="stopPropagation(event)">
+                    <input type="text" class="form-control">
+                </div>
+            </div>
+        </div>
 
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ml-auto">

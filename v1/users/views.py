@@ -85,6 +85,14 @@ def reset_password(request, user_id: str, token: str):
         return HttpResponseRedirect(reverse('login'))
 
 
+def about(request):
+    return render(request, template_name='business/about.html')
+
+
+def payment_modal(request):
+    return render(request, template_name='business/payment_modal.html')
+
+
 @authentication_required
 def profile(request):
     return render(request, template_name='users/profile.html')
