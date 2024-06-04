@@ -2,11 +2,13 @@ from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
+from django.db.models import Q
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
 
 from businesses.models import Business
+from businesses.models import Tag
 from decorators import authentication_required
 from users.models import UserFavourite
 from v1.businesses.db_actions.business import BusinessActions
@@ -15,11 +17,18 @@ from v1.users.services.user import UserServices
 
 def index(request):
     queryset = BusinessActions.get_businesses()
+    query = request.GET.get('q')
+    if query:
+        queryset = queryset.filter(Q(company_name__icontains=query) | Q(tag__name__icontains=query))
+    selected_tags = request.POST.getlist('tag')
+    if selected_tags:
+        tag_objects = Tag.objects.filter(name__in=selected_tags)
+        queryset = queryset.filter(tag__in=tag_objects).distinct()
+
     paginator = Paginator(queryset, 10)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
-
-    # Check if user is authenticated to determine favorites
+    tag_obj = Tag.objects.all()
     if request.user.is_authenticated:
         for business in page_obj:
             business.is_favorite = business.user_favourites.filter(user=request.user).exists()
@@ -27,7 +36,7 @@ def index(request):
         for business in page_obj:
             business.is_favorite = False  # Default to not favorite for unauthenticated users
 
-    return render(request, 'index.html', {'page_obj': page_obj})
+    return render(request, 'index.html', {'page_obj': page_obj, 'tag_obj': tag_obj})
 
 
 @login_required

@@ -12,14 +12,6 @@ def favourites(request):
     return render(request, template_name='business/favourites.html')
 
 
-def search(request):
-    return render(request, template_name='business/search.html')
-
-
-def tags(request):
-    return render(request, template_name='business/tags.html')
-
-
 def business_details(request, pk):
     business = get_object_or_404(Business, pk=pk)
     if request.user.is_authenticated:

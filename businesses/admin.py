@@ -9,7 +9,7 @@ class TagAdmin(admin.ModelAdmin):
 
 
 class BusinessAdmin(admin.ModelAdmin):
-    search_fields = ['company_name']
+    search_fields = ['tag__name']
 
 
 admin.site.register(Business, BusinessAdmin)
