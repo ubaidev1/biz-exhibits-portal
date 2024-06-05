@@ -21,64 +21,111 @@
         </div>
     </header>
 
-    <section class="section" id="portfolio">
-        <div class="container">
-            <h3 class="section-title pb-4">Top CPAs for VC Funded Startups</h3>
-            <div class="mt-4">
-                <div class="card">
-                    <div class="card-body">
+</div>
+<section class="section" id="portfolio">
+    <div class="container">
+        <h3 class="section-title pb-4">Top CPAs for VC Funded Startups</h3>
+        <div class="mt-4">
+            <div class="card">
+                <div class="card-body">
 
-                        <!-- Display messages -->
-                        {% if messages %}
-                        <div class="container mt-3">
-                            {% for message in messages %}
-                            <div class="alert alert-{{ message.tags }}" role="alert">
-                                {{ message }}
-                            </div>
-                            {% endfor %}
+                    <!-- Display messages -->
+                    {% if messages %}
+                    <div class="container mt-3">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}" role="alert">
+                            {{ message }}
                         </div>
-                        {% endif %}
-
-                        <!-- Include listing.html template -->
-                        <div>
-                            {% include 'business/listing.html' %}
-                        </div>
-                        {% if user.subscribed%}
-                        <!-- Pagination Controls -->
-                        <div class="pagination mt-4 d-flex justify-content-center align-items-center">
-                            {% if page_obj.has_previous %}
-                            <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page=1"
-                               class="btn btn-secondary mr-2">&laquo; First</a>
-                            <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page={{ page_obj.previous_page_number }}"
-                               class="btn btn-secondary mr-2">Previous</a>
-                            {% endif %}
-                            <span class="current mx-3"> Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.</span>
-                            {% if page_obj.has_next %}
-                            <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page={{ page_obj.next_page_number }}"
-                               class="btn btn-secondary ml-2">Next</a>
-                            <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page={{ page_obj.paginator.num_pages }}"
-                               class="btn btn-secondary ml-2">Last &raquo;</a>
-                            {% endif %}
-                        </div>
-                        {% else %}
-                        {% if user.is_authenticated%}
-                        <h3>Please subscribe to see all the businesses</h3>
-                        <a href="{% url 'payment' %}">
-                            <button type="button" class="btn btn-primary mr-sm-2">Subscribe</button>
-                        </a>
-                        {% else %}
-                        <h3>Please Login and Subscribe to see all the businesses</h3>
-                        <a href="{% url 'login' %}">
-                            <button type="button" class="btn btn-primary mr-sm-2">Login</button>
-                        </a>
-                        {% endif %}
-                        {% endif %}
-
+                        {% endfor %}
                     </div>
+                    {% endif %}
+
+                    <!-- Include listing.html template -->
+                    <div>
+                        {% include 'business/listing.html' %}
+                    </div>
+                    {% if user.subscribed%}
+                    <!-- Pagination Controls -->
+                    <div class="pagination mt-4 d-flex justify-content-center align-items-center">
+                        {% if page_obj.has_previous %}
+                        <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page=1"
+                           class="btn btn-secondary mr-2">&laquo; First</a>
+                        <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page={{ page_obj.previous_page_number }}"
+                           class="btn btn-secondary mr-2">Previous</a>
+                        {% endif %}
+                        <span class="current mx-3"> Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.</span>
+                        {% if page_obj.has_next %}
+                        <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page={{ page_obj.next_page_number }}"
+                           class="btn btn-secondary ml-2">Next</a>
+                        <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page={{ page_obj.paginator.num_pages }}"
+                           class="btn btn-secondary ml-2">Last &raquo;</a>
+                        {% endif %}
+                    </div>
+                    {% else %}
+                    {% if user.is_authenticated%}
+                    <h3>Please subscribe to see all the businesses</h3>
+                    <a href="{% url 'payment' %}">
+                        <button type="button" class="btn btn-primary mr-sm-2">Subscribe</button>
+                    </a>
+                    {% else %}
+                    <h3>Please Login and Subscribe to see all the businesses</h3>
+                    <a href="{% url 'login' %}">
+                        <button type="button" class="btn btn-primary mr-sm-2">Login</button>
+                    </a>
+                    {% endif %}
+                    {% endif %}
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+    </div>
+</section>
 </div>
 
+{% endblock %}
+{% block search_and_tags %}
+<div class="d-flex align-items-center">
+    <!-- Tag Search Form -->
+    <form action="{% url 'index' %}" method="get" id="tag-form">
+        <div class="dropdown">
+            <a class="dropdown-toggle dropdownSearchTags" href="#" role="button" id="dropdownMenuLink"
+               data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsTags()">
+                Search Tags
+            </a>
+            <div class="dropdown-menu scrollable-menu" id="dropdown-menu-tags" aria-labelledby="dropdownMenuLink"
+                 onclick="stopPropagation(event)">
+                <div class="row">
+                    {% for tag in tag_obj %}
+                    <div class="col-6 my-1">
+                        <label class="label mr-sm-1" for="tagCheckbox{{ forloop.counter }}">
+                            {{ tag.name }}
+                        </label>
+                        <input name="tag" type="checkbox" value="{{ tag.name }}"
+                               id="tagCheckbox{{ forloop.counter }}"
+                               {% if tag.name in selected_tags %} checked {% endif %}>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary my-1 mr-sm-2">Submit</button>
+        </div>
+    </form>
+
+    <!-- Search Form -->
+    <form action="{% url 'index' %}" method="get">
+        <div class="form-group">
+            <div class="dropdown">
+                <a class="dropdown-toggle dropdownSearch" href="#" role="button" id="dropdownMenuLink"
+                   data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsSearch()">
+                    <i class="ti-search"></i>
+                </a>
+                <div class="dropdown-menu" id="dropdown-menu-search" aria-labelledby="dropdownMenuLink"
+                     onclick="stopPropagation(event)">
+                    <input name="q" type="text" placeholder="Search..." class="form-control my-1 mr-sm-2"
+                           value="{% if query %}{{ query }}{% endif %}">
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
 {% endblock %}
