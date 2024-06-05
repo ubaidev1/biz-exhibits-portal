@@ -58,17 +58,10 @@
                 {% endif %}
             </div>
             {% else %}
-            {% if user.is_authenticated%}
             <h3>Please subscribe to see all the businesses</h3>
             <a href="{% url 'payment' %}">
                 <button type="button" class="btn btn-primary mr-sm-2">Subscribe</button>
             </a>
-            {% else %}
-            <h3>Please Login and Subscribe to see all the businesses</h3>
-            <a href="{% url 'login' %}">
-                <button type="button" class="btn btn-primary mr-sm-2">Login</button>
-            </a>
-            {% endif %}
             {% endif %}
         </div>
     </section>
