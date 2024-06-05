@@ -28,7 +28,10 @@ class UserServices:
             return HttpResponseRedirect(reverse('login'))
         login(request, user)
         messages.success(request, f'You are now logged in as {user.email}.')
-        return HttpResponseRedirect(reverse('payment'))
+        if user.subscribed:
+            return HttpResponseRedirect(reverse('index'))
+        else:
+            return HttpResponseRedirect(reverse('payment'))
 
     @staticmethod
     def create_user(request):
