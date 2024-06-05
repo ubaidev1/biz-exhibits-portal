@@ -73,6 +73,16 @@
         .heartFill{
             color: darkred;
         }
+        .scrollable-menu {
+            height: auto;
+            max-height: 400px;
+            overflow-x: hidden;
+        }
+
+        .scrollable-menu .row {
+            overflow-y: auto;
+        }
+
     </style>
 </head>
 <body>
@@ -92,7 +102,7 @@
                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsTags()">
                     Search Tags
                 </a>
-                <div class="dropdown-menu" id="dropdown-menu-tags" aria-labelledby="dropdownMenuLink"
+                <div class="dropdown-menu scrollable-menu" id="dropdown-menu-tags" aria-labelledby="dropdownMenuLink"
                      onclick="stopPropagation(event)">
                     <div class="row">
                         {% for tag in tag_obj %}
@@ -110,6 +120,7 @@
                 <button type="submit" class="btn btn-primary my-1 mr-sm-2">Submit</button>
             </div>
         </form>
+
         <!-- Search Form -->
         <form action="{% url 'index' %}" method="get">
             <div class="form-group">
@@ -121,7 +132,7 @@
                     <div class="dropdown-menu" id="dropdown-menu-search" aria-labelledby="dropdownMenuLink"
                          onclick="stopPropagation(event)">
                         <input name="q" type="text" placeholder="Search..." class="form-control my-1 mr-sm-2"
-       value="{% if query %}{{ query }}{% endif %}">
+                               value="{% if query %}{{ query }}{% endif %}">
                     </div>
                 </div>
             </div>
