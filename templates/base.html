@@ -85,9 +85,8 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
-
-        <form action="{% url 'index' %}" method="post" id="tag-form">
-            {% csrf_token %}
+        <!-- Tag Search Form -->
+        <form action="{% url 'index' %}" method="get" id="tag-form">
             <div class="dropdown">
                 <a class="dropdown-toggle dropdownSearchTags" href="#" role="button" id="dropdownMenuLink"
                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsTags()">
@@ -102,7 +101,8 @@
                                 {{ tag.name }}
                             </label>
                             <input name="tag" type="checkbox" value="{{ tag.name }}"
-                                   id="tagCheckbox{{ forloop.counter }}">
+                                   id="tagCheckbox{{ forloop.counter }}"
+                                   {% if tag.name in selected_tags %} checked {% endif %}>
                         </div>
                         {% endfor %}
                     </div>
@@ -110,7 +110,7 @@
                 <button type="submit" class="btn btn-primary my-1 mr-sm-2">Submit</button>
             </div>
         </form>
-        </form>
+        <!-- Search Form -->
         <form action="{% url 'index' %}" method="get">
             <div class="form-group">
                 <div class="dropdown">
@@ -120,7 +120,8 @@
                     </a>
                     <div class="dropdown-menu" id="dropdown-menu-search" aria-labelledby="dropdownMenuLink"
                          onclick="stopPropagation(event)">
-                        <input name="q" type="text" placeholder="Search..." class="form-control my-1 mr-sm-2">
+                        <input name="q" type="text" placeholder="Search..." class="form-control my-1 mr-sm-2"
+                               value="{{ query }}">
                     </div>
                 </div>
             </div>
