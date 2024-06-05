@@ -12,6 +12,7 @@ from businesses.models import Tag
 from decorators import authentication_required
 from users.models import UserFavourite
 from v1.businesses.db_actions.business import BusinessActions
+from v1.users.services.payment import PaymentServices
 from v1.users.services.user import UserServices
 
 
@@ -144,6 +145,16 @@ def about(request):
 
 def payment_modal(request):
     return render(request, template_name='business/payment_modal.html')
+
+
+def payment(request):
+    try:
+        if request.method == 'POST':
+            return PaymentServices.create_payment(request)
+        return render(request, template_name='users/payment_modal.html')
+    except Exception as ex:
+        messages.error(request, ex)
+        return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
 
 
 @authentication_required

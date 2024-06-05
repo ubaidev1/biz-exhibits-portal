@@ -13,6 +13,7 @@ urlpatterns = [
     path('reset-link/<str:token>/', reset_link, name='reset_link'),
     path('reset-password/<str:user_id>/<str:token>/', reset_password, name='reset_password'),
     path('about', about, name='about'),
+    path('payment', payment, name='payment'),
     path('payment_modal', payment_modal, name='payment_modal'),
     path('profile', profile, name='profile'),
     path('toggle_favorite/<str:business_id>/', toggle_favorite, name='toggle_favorite'),
