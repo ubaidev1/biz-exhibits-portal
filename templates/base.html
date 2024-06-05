@@ -121,7 +121,7 @@
                     <div class="dropdown-menu" id="dropdown-menu-search" aria-labelledby="dropdownMenuLink"
                          onclick="stopPropagation(event)">
                         <input name="q" type="text" placeholder="Search..." class="form-control my-1 mr-sm-2"
-                               value="{{ query }}">
+       value="{% if query %}{{ query }}{% endif %}">
                     </div>
                 </div>
             </div>
