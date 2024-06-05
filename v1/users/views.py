@@ -89,7 +89,7 @@ def verify_email(request, token: str):
         return UserServices.verify_email(token)
     except Exception as ex:
         messages.error(request, ex)
-        return HttpResponseRedirect(request.META.get('HTTP_REFERER'))
+        return redirect('login')
 
 
 def login_view(request):
