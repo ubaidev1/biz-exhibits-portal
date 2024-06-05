@@ -1,6 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth import login
-from django.shortcuts import HttpResponseRedirect
+from django.shortcuts import HttpResponseRedirect, redirect
 from django.shortcuts import render
 from django.urls import reverse
 
@@ -28,7 +28,7 @@ class UserServices:
             return HttpResponseRedirect(reverse('login'))
         login(request, user)
         messages.success(request, f'You are now logged in as {user.email}.')
-        return HttpResponseRedirect(reverse('payment'))
+        return redirect('index') if user.subscribed else redirect('payment')
 
     @staticmethod
     def create_user(request):

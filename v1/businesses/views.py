@@ -4,10 +4,6 @@ from django.shortcuts import render
 from businesses.models import Business
 
 
-def details(request):
-    return render(request, template_name='business/details.html')
-
-
 def favourites(request):
     return render(request, template_name='business/favourites.html')
 

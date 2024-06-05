@@ -40,23 +40,29 @@
             <div>
                 {% include 'business/listing.html' %}
             </div>
-
+            {% if user.subscribed%}
             <!-- Pagination Controls -->
             <div class="pagination mt-4 d-flex justify-content-center align-items-center">
                 {% if page_obj.has_previous %}
-                <a href="?page=1" class="btn btn-secondary mr-2">&laquo; First</a>
-                <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-secondary mr-2">Previous</a>
+                <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page=1"
+                   class="btn btn-secondary mr-2">&laquo; First</a>
+                <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page={{ page_obj.previous_page_number }}"
+                   class="btn btn-secondary mr-2">Previous</a>
                 {% endif %}
-
-                <span class="current mx-3">
-                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
-                </span>
-
+                <span class="current mx-3"> Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.</span>
                 {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}" class="btn btn-secondary ml-2">Next</a>
-                <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-secondary ml-2">Last &raquo;</a>
+                <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page={{ page_obj.next_page_number }}"
+                   class="btn btn-secondary ml-2">Next</a>
+                <a href="?{% if query %}q={{ query }}&{% endif %}{% for tag in selected_tags %}tag={{ tag }}&{% endfor %}page={{ page_obj.paginator.num_pages }}"
+                   class="btn btn-secondary ml-2">Last &raquo;</a>
                 {% endif %}
             </div>
+            {% else %}
+            <h3>Please subscribe to see all the businesses</h3>
+            <a href="{% url 'payment' %}">
+                <button type="button" class="btn btn-primary mr-sm-2">Subscribe</button>
+            </a>
+            {% endif %}
         </div>
     </section>
 </div>

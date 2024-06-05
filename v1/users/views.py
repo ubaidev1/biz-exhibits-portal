@@ -143,10 +143,6 @@ def about(request):
     return render(request, template_name='business/about.html')
 
 
-def payment_modal(request):
-    return render(request, template_name='business/payment_modal.html')
-
-
 def payment(request):
     try:
         if request.method == 'POST':

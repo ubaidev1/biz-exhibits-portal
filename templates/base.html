@@ -73,6 +73,16 @@
         .heartFill{
             color: darkred;
         }
+        .scrollable-menu {
+            height: auto;
+            max-height: 400px;
+            overflow-x: hidden;
+        }
+
+        .scrollable-menu .row {
+            overflow-y: auto;
+        }
+
     </style>
 </head>
 <body>
@@ -85,7 +95,7 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <!-- Search-->
+
         {% block search_and_tags %}
         {% endblock %}
 

@@ -44,7 +44,7 @@
                     <div>
                         {% include 'business/listing.html' %}
                     </div>
-
+                    {% if user.subscribed%}
                     <!-- Pagination Controls -->
                     <div class="pagination mt-4 d-flex justify-content-center align-items-center">
                         {% if page_obj.has_previous %}
@@ -61,9 +61,23 @@
                            class="btn btn-secondary ml-2">Last &raquo;</a>
                         {% endif %}
                     </div>
+                    {% else %}
+                    {% if user.is_authenticated%}
+                    <h3>Please subscribe to see all the businesses</h3>
+                    <a href="{% url 'payment' %}">
+                        <button type="button" class="btn btn-primary mr-sm-2">Subscribe</button>
+                    </a>
+                    {% else %}
+                    <h3>Please Login and Subscribe to see all the businesses</h3>
+                    <a href="{% url 'login' %}">
+                        <button type="button" class="btn btn-primary mr-sm-2">Login</button>
+                    </a>
+                    {% endif %}
+                    {% endif %}
                 </div>
             </div>
         </div>
+    </div>
     </div>
 </section>
 </div>
@@ -72,13 +86,13 @@
 {% block search_and_tags %}
 <div class="d-flex align-items-center">
     <!-- Tag Search Form -->
-    <form action="{% url 'index' %}" method="get" id="tag-form" class="d-flex align-items-center">
-        <div class="dropdown mr-2">
+    <form action="{% url 'index' %}" method="get" id="tag-form">
+        <div class="dropdown">
             <a class="dropdown-toggle dropdownSearchTags" href="#" role="button" id="dropdownMenuLink"
                data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsTags()">
                 Search Tags
             </a>
-            <div class="dropdown-menu" id="dropdown-menu-tags" aria-labelledby="dropdownMenuLink"
+            <div class="dropdown-menu scrollable-menu" id="dropdown-menu-tags" aria-labelledby="dropdownMenuLink"
                  onclick="stopPropagation(event)">
                 <div class="row">
                     {% for tag in tag_obj %}
@@ -93,12 +107,13 @@
                     {% endfor %}
                 </div>
             </div>
+            <button type="submit" class="btn btn-primary my-1 mr-sm-2">Submit</button>
         </div>
-        <button type="submit" class="btn btn-primary my-1 mr-2">Submit</button>
     </form>
+
     <!-- Search Form -->
-    <form action="{% url 'index' %}" method="get" class="d-flex align-items-center">
-        <div class="form-group mb-0">
+    <form action="{% url 'index' %}" method="get">
+        <div class="form-group">
             <div class="dropdown">
                 <a class="dropdown-toggle dropdownSearch" href="#" role="button" id="dropdownMenuLink"
                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" onclick="toggleTagsSearch()">
@@ -106,8 +121,8 @@
                 </a>
                 <div class="dropdown-menu" id="dropdown-menu-search" aria-labelledby="dropdownMenuLink"
                      onclick="stopPropagation(event)">
-                    <input name="q" type="text" placeholder="Search..." class="form-control my-1 mr-2"
-                           value="{{ query }}">
+                    <input name="q" type="text" placeholder="Search..." class="form-control my-1 mr-sm-2"
+                           value="{% if query %}{{ query }}{% endif %}">
                 </div>
             </div>
         </div>
