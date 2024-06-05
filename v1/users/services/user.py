@@ -59,7 +59,7 @@ class UserServices:
                                                                    path_name='reset-link'),
                                  template_name='emails/forget_password.html', subject="Reset Password")
         messages.success(request, message=f"Password Change Link Has Been Sent To Your Email at {email}")
-        return HttpResponseRedirect(reverse('index'))
+        return HttpResponseRedirect(reverse('login'))
 
     @staticmethod
     def reset_link(request, token):
