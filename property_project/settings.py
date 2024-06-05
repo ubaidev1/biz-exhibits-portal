@@ -102,7 +102,7 @@ USE_I18N = True
 USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
-STATIC_URL = 'statics/'
+STATIC_URL = 'static/'
 
 # Media Configration
 MEDIA_URL = '/media/'
