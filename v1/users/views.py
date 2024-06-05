@@ -20,7 +20,8 @@ def index(request):
     query = request.GET.get('q')
     if query:
         queryset = queryset.filter(Q(company_name__icontains=query) | Q(tag__name__icontains=query))
-    selected_tags = request.POST.getlist('tag')
+
+    selected_tags = request.GET.getlist('tag')
     if selected_tags:
         tag_objects = Tag.objects.filter(name__in=selected_tags)
         queryset = queryset.filter(tag__in=tag_objects).distinct()
@@ -35,8 +36,13 @@ def index(request):
     else:
         for business in page_obj:
             business.is_favorite = False  # Default to not favorite for unauthenticated users
-
-    return render(request, 'index.html', {'page_obj': page_obj, 'tag_obj': tag_obj})
+    context = {
+        'page_obj': page_obj,
+        'tag_obj': tag_obj,
+        'query': query,
+        'selected_tags': selected_tags
+    }
+    return render(request, 'index.html', context)
 
 
 @login_required
